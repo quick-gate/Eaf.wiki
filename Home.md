@@ -1,7 +1,5 @@
 # Welcome to the Enterprise Application Framework (Eaf) Project Wiki
 
-***
-
 Eaf is metadata framework for building persistent entity based systems like ERP, CRM, E-Commerce ....
 
 
@@ -21,7 +19,7 @@ Eaf is metadata framework for building persistent entity based systems like ERP,
         public IList<ProductTranslation> Translations { get; set; }
     }
 ```
-* Create metadata model
+* Create multi-language metadata model
 ```C#
     public class ProductDescriptor : EntityDescriptor<Product>
     {
@@ -75,7 +73,9 @@ Eaf is metadata framework for building persistent entity based systems like ERP,
 
 ## What Eaf Do
 
-* Create ORM mapping and migrations
+* Create and Migrate Database structure
+* Seed Data
+* Create ORM mapping
 
 ```C#
 _eafDataContext.Save(product);
@@ -85,7 +85,7 @@ _eafDataContext.Products.FirstOrDefault(x=>x.Code == "12345" && x.IsActive);
 
 * Create Data Management UI
 
-![](https://www.google.cz/url?sa=i&rct=j&q=&esrc=s&source=images&cd=&cad=rja&uact=8&ved=2ahUKEwjD7JqY9fHfAhVE-qQKHaE7BsYQjRx6BAgBEAU&url=https%3A%2F%2Fwww.tutorialrepublic.com%2Fsnippets%2Fpreview.php%3Ftopic%3Dbootstrap%26file%3Duser-management-data-table&psig=AOvVaw1oUncycgslGOE7Xyc9zmDl&ust=1547714831482938)
+![](https://www.tutorialrepublic.com/snippets/designs/user-management-data-table.png)
 
 * Create Simple Metadata Query Model
 
