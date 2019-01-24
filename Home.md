@@ -90,6 +90,12 @@ _eafDataContext.Products.FirstOrDefault(x=>x.Code == "12345" && x.IsActive);
 * Create Simple Metadata Query Model
 
 ```C#
+ProductMetadata.Instance
+.Select(x.Id, x.Code, x.Translations.Name)
+.Where(x.Code.Eq("Test")).And(x.MainCategory.Code.NotNullOrEmpty)
+.OrderBy(x.MainCategory.Order);
+
+//Linq Future (not implemented)
 var products = new Query<Product>()
 .Select(x=>x.Id, x.Code, x.Translations.Name)
 .Where(x=>x.IsActive && x.Translations.Language == "en")
