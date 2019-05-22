@@ -104,4 +104,55 @@ var products = new Query<Product>()
 ```
 
 
+# Getting Started with ASP.NET Core APP
 
+* Add reference to EAF Framework
+* If you want use EF Core Migration install NuGet Microsoft.EntityFrameworkCore.Design
+* Create your Domain and Descriptor Classes
+* Configure EAF framework in ASP.NET Startup file
+
+
+`
+private const string CorsPolicyName = "AllowAllCorsPolicy";
+
+        public void ConfigureServices(IServiceCollection services)
+        {
+            services.AddMvc()
+                .AddNewtonsoftJson(x =>
+                {
+//You can set as you need
+                    x.SerializerSettings.ContractResolver = new DefaultContractResolver();
+                    x.SerializerSettings.ReferenceLoopHandling = ReferenceLoopHandling.Ignore;
+                });
+
+            services
+                .AddEaf()
+                .AddMetadataAssemblies(typeof(Product).Assembly) //Add assembly which contains Eaf Descriptors
+//Set your connection string
+                .AddDataContext<ErpDataContext>("Server=(local);Database=E-Commerce;Uid=sa;Pwd=******");
+
+            services.AddCors(options =>
+            {
+                options.AddPolicy(CorsPolicyName,
+                builder =>
+                {
+// For production set right Origins
+                    builder
+                        .AllowAnyOrigin()
+                        .AllowAnyHeader()
+                        .AllowAnyMethod();
+                });
+            });
+
+.....
+
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+        {
+           
+...
+
+            //Add to documentation
+            app.UseCors(CorsPolicyName);
+
+...
+`
