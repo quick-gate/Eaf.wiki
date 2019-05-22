@@ -112,7 +112,7 @@ var products = new Query<Product>()
 * Configure EAF framework in ASP.NET Startup file
 
 
-`
+```C#
 private const string CorsPolicyName = "AllowAllCorsPolicy";
 
         public void ConfigureServices(IServiceCollection services)
@@ -155,4 +155,4 @@ private const string CorsPolicyName = "AllowAllCorsPolicy";
             app.UseCors(CorsPolicyName);
 
 ...
-`
+```
